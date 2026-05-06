@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Scan Bukti Transfer | Validasi Otomatis AI",
-  description: "Tools validasi bukti transfer otomatis menggunakan AI gemma-3-27b-it. Verifikasi nama penerima, nominal, dan tanggal dari folder struktur.",
+  title: "Rekap Pendapatan Bulanan Toploker",
+  description: "Dashboard rekap pendapatan bulanan Toploker. Scan bukti transfer dan record mutasi secara otomatis menggunakan AI.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

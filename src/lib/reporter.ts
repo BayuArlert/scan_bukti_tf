@@ -20,6 +20,7 @@ export function exportToExcel(results: ValidationResult[], filename = "hasil_sca
     "Nominal Scan": r.nominalScanned,
     "Nominal Valid": r.nominalValid ? "Ya" : "Tidak",
     "Penerima Scan": r.penerimaScanned,
+    "Rekening Scan": r.rekeningScanned,
     "Status Nama": r.namStatus,
     "Score Nama (%)": r.namScore,
     Status: statusLabel(r.status),
@@ -42,6 +43,7 @@ export function exportToExcel(results: ValidationResult[], filename = "hasil_sca
     { wch: 20 }, // Nominal Scan
     { wch: 12 }, // Nominal Valid
     { wch: 30 }, // Penerima Scan
+    { wch: 15 }, // Rekening Scan
     { wch: 15 }, // Status Nama
     { wch: 12 }, // Score Nama
     { wch: 15 }, // Status
@@ -86,7 +88,10 @@ export function exportToHTML(results: ValidationResult[]): void {
         <td>${r.tanggalScanned || "-"}</td>
         <td>${r.nominalFolder.toLocaleString("id-ID")}</td>
         <td>${r.nominalScanned || "-"}</td>
-        <td>${r.penerimaScanned || "-"}</td>
+        <td>
+          ${r.penerimaScanned || "-"}<br>
+          <small>${r.rekeningScanned || ""}</small>
+        </td>
         <td><span class="badge ${rowClass}">${statusLabel(r.status)}</span></td>
         <td>${r.alasan.join("<br>") || "-"}</td>
       </tr>`;
@@ -136,7 +141,7 @@ export function exportToHTML(results: ValidationResult[]): void {
     <th>No</th><th>File</th><th>Daerah</th>
     <th>Tgl Folder</th><th>Tgl Scan</th>
     <th>Nominal Folder</th><th>Nominal Scan</th>
-    <th>Penerima</th><th>Status</th><th>Alasan</th>
+    <th>Penerima / Rekening</th><th>Status</th><th>Alasan</th>
   </tr>
 </thead>
 <tbody>${rows}</tbody>

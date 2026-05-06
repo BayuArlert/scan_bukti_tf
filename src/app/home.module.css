@@ -1,0 +1,344 @@
+/* ============================================================
+   CONTAINER & BACKGROUND
+   ============================================================ */
+.container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: #f5f7ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Soft pastel orbs */
+.bgOrb1 {
+  position: absolute;
+  top: -120px;
+  left: -120px;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(139, 172, 255, 0.35) 0%, transparent 70%);
+  pointer-events: none;
+  animation: floatOrb 8s ease-in-out infinite;
+}
+
+.bgOrb2 {
+  position: absolute;
+  bottom: -100px;
+  right: -80px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 230, 207, 0.4) 0%, transparent 70%);
+  pointer-events: none;
+  animation: floatOrb 10s ease-in-out infinite reverse;
+}
+
+.bgOrb3 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(196, 181, 253, 0.2) 0%, transparent 70%);
+  pointer-events: none;
+  animation: floatOrb 12s ease-in-out infinite 2s;
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-20px) scale(1.03); }
+}
+
+/* ============================================================
+   MAIN LAYOUT
+   ============================================================ */
+.main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoWrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 8px 32px rgba(99, 132, 195, 0.18),
+    0 2px 8px rgba(99, 132, 195, 0.12),
+    inset 0 1px 0 rgba(255,255,255,0.9);
+  margin-bottom: 8px;
+  animation: logoPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes logoPop {
+  from { opacity: 0; transform: scale(0.5) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.logoEmoji {
+  font-size: 2.4rem;
+  filter: drop-shadow(0 2px 6px rgba(99,132,195,0.3));
+}
+
+.title {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  animation: slideUp 0.5s ease both 0.1s;
+}
+
+.brand {
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: slideUp 0.5s ease both 0.15s;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #64748b;
+  max-width: 480px;
+  line-height: 1.6;
+  animation: slideUp 0.5s ease both 0.2s;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   CARDS GRID
+   ============================================================ */
+.cardGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+  animation: slideUp 0.5s ease both 0.3s;
+}
+
+@media (max-width: 600px) {
+  .cardGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   CARD
+   ============================================================ */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(226, 232, 240, 0.8);
+  box-shadow:
+    0 4px 24px rgba(99, 132, 195, 0.08),
+    0 1px 4px rgba(99, 132, 195, 0.06),
+    inset 0 1px 0 rgba(255,255,255,1);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.card:not(.cardDisabled):hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 16px 48px rgba(99, 132, 195, 0.18),
+    0 4px 12px rgba(99, 132, 195, 0.12),
+    inset 0 1px 0 rgba(255,255,255,1);
+  border-color: rgba(99, 132, 195, 0.35);
+}
+
+.card:not(.cardDisabled):hover .cardArrow {
+  transform: translateX(5px);
+  color: #6366f1;
+}
+
+.cardDisabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+/* Glow effect on hover */
+.cardGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #6366f1, #06b6d4);
+  border-radius: 20px 20px 0 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:not(.cardDisabled):hover .cardGlow {
+  opacity: 1;
+}
+
+.cardGlowPurple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #8b5cf6, #c084fc);
+  border-radius: 20px 20px 0 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card:not(.cardDisabled):hover .cardGlowPurple {
+  opacity: 1;
+}
+
+/* Card Icon */
+.cardIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(99, 132, 195, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.card:not(.cardDisabled):hover .cardIcon {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.cardIconPurple {
+  background: linear-gradient(135deg, #ede9fe 0%, #fae8ff 100%);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
+}
+
+.iconEmoji {
+  font-size: 1.7rem;
+}
+
+/* Card Content */
+.cardContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.cardDesc {
+  font-size: 0.875rem;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* Tags */
+.cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(99, 132, 195, 0.08);
+  border: 1px solid rgba(99, 132, 195, 0.15);
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tagPurple {
+  background: rgba(139, 92, 246, 0.07);
+  border-color: rgba(139, 92, 246, 0.15);
+  color: #6d28d9;
+}
+
+/* Arrow Icon */
+.cardArrow {
+  color: #94a3b8;
+  transition: all 0.3s ease;
+  align-self: flex-end;
+  margin-top: -8px;
+}
+
+/* Coming Soon Badge */
+.comingSoonBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  color: #7c3aed;
+  font-size: 0.78rem;
+  font-weight: 600;
+  align-self: flex-start;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  animation: slideUp 0.5s ease both 0.4s;
+}

@@ -2,6 +2,7 @@ import { validateRecipientName, NameValidationStatus } from "./validNames";
 
 export interface ScanResult {
   penerima: string;
+  rekening?: string;
   nominal: string;
   tanggal: string;
   rawResponse: string;
@@ -20,6 +21,7 @@ export interface ValidationResult {
 
   // Dari scan AI
   penerimaScanned: string;
+  rekeningScanned?: string;
   nominalScanned: string;
   tanggalScanned: string;
 
@@ -37,18 +39,40 @@ export interface ValidationResult {
   rawResponse: string;
 }
 
-// Normalisasi nominal: hapus Rp, titik, koma, spasi tapi awas desimal IDR
+// Normalisasi nominal: hapus Rp, titik, koma, spasi — format rupiah Indonesia
 function normalizeNominal(raw: string): number {
   if (!raw) return 0;
 
-  // 1. Ambil hanya karakter angka, titik, koma, dan strip (membuang spasi dan huruf seperti Rp)
-  let cleaned = String(raw).replace(/[^\d.,-]/g, "");
+  const str = String(raw).trim();
 
-  // 2. Jika secara persis diakhiri dengan ,00 atau .00 atau ,- hapus bagian itu (karena itu murni desimal rupiah)
-  cleaned = cleaned.replace(/[.,]00$/, "").replace(/[.,]-$/, "");
+  // Jika sudah berupa angka murni (tidak ada titik/koma) langsung parse
+  if (/^\d+$/.test(str)) {
+    return parseInt(str, 10) || 0;
+  }
 
-  // 3. Sekarang angka desimal palsu sudah hilang, sisa string hanya perlu dibuang titik dan komanya saja
-  cleaned = cleaned.replace(/[.,-]/g, "");
+  // Deteksi format: apakah mengandung koma sebagai desimal (misal "30.000,00")
+  // vs format tanpa desimal (misal "30.000" atau "30,000")
+  const hasCommaDecimal = /,\d{1,2}$/.test(str);   // ada koma di akhir dengan 1-2 digit
+  const hasDotDecimal = /\.\d{1,2}$/.test(str);    // ada titik di akhir dengan 1-2 digit
+
+  let cleaned = str;
+
+  if (hasCommaDecimal) {
+    // Format "30.000,00" atau "30.000,-" → hapus bagian koma desimal dulu
+    cleaned = cleaned.replace(/,\d+$/, "").replace(/,-$/, "");
+    // Hapus titik pemisah ribuan
+    cleaned = cleaned.replace(/\./g, "");
+  } else if (hasDotDecimal) {
+    // Format "30,000.00" (format barat) → hapus koma ribuan dan titik desimal
+    cleaned = cleaned.replace(/,/g, "").replace(/\.\d+$/, "");
+  } else {
+    // Tidak ada desimal — titik dan koma adalah pemisah ribuan (format Indonesia)
+    // Hapus semua pemisah
+    cleaned = cleaned.replace(/[.,]/g, "");
+  }
+
+  // Bersihkan karakter non-digit yang tersisa (Rp, spasi, strip, dll)
+  cleaned = cleaned.replace(/[^\d]/g, "");
 
   return parseInt(cleaned, 10) || 0;
 }
@@ -61,15 +85,21 @@ function parseDate(raw: string): string | null {
   // Coba berbagai format
   const patterns: { regex: RegExp; handler: (m: RegExpMatchArray) => string }[] = [
     {
-      // YYYY-MM-DD atau YYYY/MM/DD
+      // YYYY-MM-DD atau YYYY/MM/DD (tahun 4 digit di depan)
       regex: /(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/,
       handler: (m) => `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`,
     },
     {
-      // DD-MM-YYYY atau DD/MM/YYYY
+      // DD-MM-YYYY atau DD/MM/YYYY (tahun 4 digit di belakang)
       regex: /(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/,
       handler: (m) => `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`,
     },
+    {
+      // DD-MM-YY atau DD/MM/YY (tahun 2 digit di belakang, misal "03/03/26" → 2026-03-03)
+      regex: /(\d{1,2})[-\/](\d{1,2})[-\/](\d{2})$/,
+      handler: (m) => `20${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`,
+    },
+
     {
       // DD Bulan YYYY (e.g. "13 Januari 2024" atau "13 Jan 2024")
       regex: /(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/,
@@ -116,14 +146,32 @@ export function validateResult(
 ): ValidationResult {
   const alasan: string[] = [];
 
+  // Validasi rekening
+  const TARGET_REKENING = "8545536907";
+  const rekeningCleaned = (scanResult.rekening || "").replace(/\D/g, "");
+  const isRekeningValid = rekeningCleaned === TARGET_REKENING;
+
   // Validasi nama penerima
   const nameValidation = validateRecipientName(scanResult.penerima);
-  const namValid = nameValidation.status === "VALID";
+  let namValid = nameValidation.status === "VALID";
+  let namStatus = nameValidation.status;
 
-  if (nameValidation.status === "INVALID") {
-    alasan.push(`Nama penerima tidak valid: "${scanResult.penerima}" (score: ${nameValidation.score}%)`);
-  } else if (nameValidation.status === "FUZZY_MATCH") {
-    alasan.push(`Nama penerima fuzzy match: "${scanResult.penerima}" (score: ${nameValidation.score}%)`);
+  if (isRekeningValid) {
+    // Jika rekening valid, abaikan hasil validasi nama
+    namValid = true;
+    namStatus = "VALID";
+    if (!scanResult.penerima) {
+      alasan.push(`Nama tidak terbaca, tapi Rekening sesuai (${TARGET_REKENING})`);
+    } else {
+      alasan.push(`Rekening sesuai (${TARGET_REKENING})`);
+    }
+  } else {
+    // Jalankan validasi nama normal jika rekening tidak valid atau tidak ada
+    if (nameValidation.status === "INVALID") {
+      alasan.push(`Nama penerima tidak valid: "${scanResult.penerima}" (score: ${nameValidation.score}%)`);
+    } else if (nameValidation.status === "FUZZY_MATCH") {
+      alasan.push(`Nama penerima fuzzy match: "${scanResult.penerima}" (score: ${nameValidation.score}%)`);
+    }
   }
 
   // Validasi nominal
@@ -172,7 +220,7 @@ export function validateResult(
   let status: ValidationStatus;
   if (namValid && nominalValid && tanggalValid) {
     status = "VALID";
-  } else if (nameValidation.status === "FUZZY_MATCH" && nominalValid && tanggalValid) {
+  } else if (namStatus === "FUZZY_MATCH" && nominalValid && tanggalValid) {
     status = "FUZZY_MATCH";
   } else {
     status = "INVALID";
@@ -185,10 +233,11 @@ export function validateResult(
     tanggalFolder,
     nominalFolder,
     penerimaScanned: scanResult.penerima,
+    rekeningScanned: scanResult.rekening,
     nominalScanned: scanResult.nominal,
     tanggalScanned: scanResult.tanggal,
     namValid,
-    namStatus: nameValidation.status,
+    namStatus,
     namScore: nameValidation.score,
     nominalValid,
     tanggalValid,

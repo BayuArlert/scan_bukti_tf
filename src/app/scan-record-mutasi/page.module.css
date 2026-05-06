@@ -1,0 +1,539 @@
+/* ============================================================
+   CONTAINER & BACKGROUND
+   ============================================================ */
+.container {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  background: #f5f7ff;
+}
+
+.bgOrb1 {
+  position: fixed;
+  top: -100px;
+  left: -100px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 148, 255, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+  animation: floatOrb 9s ease-in-out infinite;
+  z-index: 0;
+}
+
+.bgOrb2 {
+  position: fixed;
+  bottom: -80px;
+  right: -60px;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(134, 213, 255, 0.28) 0%, transparent 70%);
+  pointer-events: none;
+  animation: floatOrb 11s ease-in-out infinite reverse;
+  z-index: 0;
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-18px) scale(1.03); }
+}
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.main {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.header {
+  border-bottom: 1px solid rgba(139, 92, 246, 0.1);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.headerInner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(139, 92, 246, 0.2);
+  background: rgba(255, 255, 255, 0.8);
+  color: #6d28d9;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(139, 92, 246, 0.08);
+}
+
+.backBtn:hover {
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.06);
+  transform: translateX(-2px);
+}
+
+.logoIcon {
+  font-size: 1.8rem;
+  filter: drop-shadow(0 2px 6px rgba(139, 92, 246, 0.25));
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 0.78rem;
+  margin-top: 2px;
+}
+
+/* ============================================================
+   CARD
+   ============================================================ */
+.card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(226, 232, 240, 0.9);
+  border-radius: 20px;
+  padding: 24px 28px;
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 4px 24px rgba(139, 92, 246, 0.07),
+    0 1px 4px rgba(139, 92, 246, 0.04),
+    inset 0 1px 0 rgba(255,255,255,1);
+}
+
+.cardTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ============================================================
+   DROP ZONE
+   ============================================================ */
+.dropZone {
+  border: 2px dashed rgba(139, 92, 246, 0.22);
+  border-radius: 16px;
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background: rgba(248, 246, 255, 0.6);
+}
+
+.dropZone:hover {
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.04);
+  transform: scale(1.004);
+}
+
+.dropZoneActive {
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.07);
+  transform: scale(1.008);
+}
+
+.dropZoneHasFile {
+  border-style: solid;
+  border-color: rgba(139, 92, 246, 0.3);
+  background: rgba(139, 92, 246, 0.03);
+  padding: 28px 24px;
+}
+
+.dropContent { pointer-events: none; }
+
+.dropIcon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 4px 8px rgba(139, 92, 246, 0.2));
+}
+
+.dropText {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 6px;
+}
+
+.dropHint {
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+.dropFileName {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+
+.dropMeta {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.dropChange {
+  font-size: 0.78rem;
+  color: #8b5cf6;
+  margin-top: 6px;
+}
+
+.errorBox {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: rgba(239, 68, 68, 0.07);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 12px;
+  color: #dc2626;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ============================================================
+   KONFIGURASI
+   ============================================================ */
+.configRow {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.configItem {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.configLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.fpsGroup {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fpsBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(226, 232, 240, 0.9);
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  min-width: 90px;
+}
+
+.fpsBtn:hover:not(:disabled) {
+  border-color: #8b5cf6;
+  color: #6d28d9;
+  background: rgba(139, 92, 246, 0.05);
+}
+
+.fpsBtnActive {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(99, 102, 241, 0.1));
+  border-color: #8b5cf6;
+  color: #6d28d9;
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.15);
+}
+
+.fpsBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.fpsSub {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.fpsBtnActive .fpsSub {
+  color: #8b5cf6;
+}
+
+.configHint {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.actionRow {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+.scanBtn {
+  padding: 12px 36px;
+  border-radius: 99px;
+  border: none;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.35);
+  font-family: inherit;
+}
+
+.scanBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.45);
+}
+
+.stopBtn {
+  padding: 12px 36px;
+  border-radius: 99px;
+  border: 1.5px solid rgba(239, 68, 68, 0.3);
+  background: rgba(254, 242, 242, 0.9);
+  color: #dc2626;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.stopBtn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: #dc2626;
+}
+
+/* ============================================================
+   PROGRESS
+   ============================================================ */
+.progressHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.progressHeader .cardTitle {
+  margin-bottom: 0;
+}
+
+.progressPct {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #8b5cf6;
+}
+
+.progressTrack {
+  background: rgba(139, 92, 246, 0.1);
+  border-radius: 99px;
+  height: 8px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progressBar {
+  height: 100%;
+  background: linear-gradient(90deg, #8b5cf6, #6366f1);
+  border-radius: 99px;
+  transition: width 0.4s ease;
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.4);
+}
+
+.progressMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #64748b;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.progressFound {
+  font-weight: 600;
+  color: #6d28d9;
+}
+
+/* ============================================================
+   TABLE
+   ============================================================ */
+.tableHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.tableHeader .cardTitle {
+  margin-bottom: 0;
+}
+
+.rowCount {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  color: #6d28d9;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.exportBtns {
+  display: flex;
+  gap: 8px;
+}
+
+.exportBtn {
+  padding: 8px 18px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(34, 197, 94, 0.3);
+  background: rgba(240, 253, 244, 0.9);
+  color: #16a34a;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.exportBtn:hover {
+  background: rgba(34, 197, 94, 0.12);
+  border-color: #16a34a;
+  transform: translateY(-1px);
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1.5px solid rgba(226, 232, 240, 0.8);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.table th {
+  background: rgba(248, 246, 255, 0.95);
+  padding: 11px 14px;
+  text-align: left;
+  font-weight: 700;
+  color: #6d28d9;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1.5px solid rgba(226, 232, 240, 0.8);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+  vertical-align: top;
+  color: #334155;
+}
+
+.table tbody tr:last-child td { border-bottom: none; }
+.table tbody tr:hover td { background: rgba(139, 92, 246, 0.03); }
+
+/* Row warna */
+.rowDebit td   { background: rgba(254, 242, 242, 0.5); }
+.rowKredit td  { background: rgba(240, 253, 244, 0.5); }
+
+/* Column styles */
+.noCol  { color: #94a3b8; font-size: 0.75rem; width: 40px; text-align: center; }
+.tglCol { white-space: nowrap; font-weight: 600; color: #475569; width: 70px; }
+.cabCol { color: #94a3b8; font-size: 0.78rem; width: 60px; text-align: center; }
+.mutasiCol { color: #6d28d9 !important; }
+.ketCol { color: #1e293b; }
+
+.debitVal  { color: #dc2626; font-weight: 600; white-space: nowrap; text-align: right; }
+.kreditVal { color: #16a34a; font-weight: 600; white-space: nowrap; text-align: right; }
+.saldoVal  { color: #334155; font-weight: 600; white-space: nowrap; text-align: right; }
+
+.na { color: #cbd5e1; }
+
+/* ============================================================
+   EMPTY STATE
+   ============================================================ */
+.emptyState {
+  text-align: center;
+  padding: 32px 16px;
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 14px;
+  opacity: 0.5;
+}
+
+.emptyTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+.emptyDesc {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  max-width: 400px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
